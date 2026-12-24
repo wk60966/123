@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>NovogodniyRabochiyStol</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <ProjectReference Include="../Atlas/Atlas.csproj"/>
+    <Compile Include="../Models/*.cs" Exclude="../Models/DiamondColors.cs"/>
+    <Compile Include="../Services/WallpaperCleanup.cs;../Modules/PlaylistPolicy.cs;../Helpers/SnowEngine.cs"/>
+    <EmbeddedResource Include="../Assets/Scenes/alpine/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.alpine.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/classic/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.classic.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/moscow/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.moscow.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/pearl/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.pearl.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/polar/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.polar.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/retro/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.retro.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/royal/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.royal.scene.json"/>
+    <EmbeddedResource Include="../Assets/Scenes/winter/scene.json" LogicalName="NovogodniyRabochiyStol.Assets.Scenes.winter.scene.json"/>
+
+    <Compile Include="../Services/DesktopBackgroundService.cs"/>
+    <Compile Include="../Services/DesktopApplyCoordinator.cs"/>
+    <Compile Include="../Services/WallpaperJournal.cs"/>
+    <Compile Include="../Services/IDesktopLayerService.cs"/>
+    <Compile Include="../Services/IWallpaperPlatform.cs"/>
+    <Compile Include="../Services/IDesktopBackgroundService.cs"/>
+    <Compile Include="../Services/SettingsMigration.cs"/>
+    <Compile Include="../Services/SettingsService.cs"/>
+    <Compile Include="../Services/RecoveryCatalog.cs"/>
+    <Compile Include="../Services/ISettingsService.cs"/>
+    <Compile Include="../Tests/ModelsTests.cs;../Tests/DirectorTests.cs"/>
+    <Compile Include="../Tests/TempDirectory.cs"/>
+    <Compile Include="../Tests/DesktopTransactionTests.cs"/>
+    <Compile Include="../Tests/SettingsServiceTests.cs"/>
+    <Compile Include="../Tests/UserSettingsTests.cs"/>
+  </ItemGroup>
+</Project>

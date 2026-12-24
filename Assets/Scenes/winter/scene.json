@@ -1,0 +1,97 @@
+{
+  "Id": "winter",
+  "Name": "Зимний уют",
+  "Description": "Ночное шале, заснеженный лес и свет фонаря.",
+  "BackgroundColor": "#09203A",
+  "AccentColor": "#C1E8FF",
+  "WidgetsOnRight": false,
+  "SaladImageUri": "Assets/Scenes/winter/dish.png",
+  "Wallpaper": "Assets/Scenes/winter/background.jpg",
+  "Anchors": {
+    "clock": {
+      "X": 102,
+      "Y": 52
+    },
+    "date": {
+      "X": 127,
+      "Y": 216
+    },
+    "greeting": {
+      "X": 106,
+      "Y": 278
+    },
+    "salad": {
+      "X": 140,
+      "Y": 394
+    },
+    "weather": {
+      "X": 141,
+      "Y": 342
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 47,
+      "Y": 37,
+      "Size": 35,
+      "Opacity": 0.58
+    },
+    {
+      "Glyph": "glint",
+      "X": 111,
+      "Y": 61,
+      "Size": 19,
+      "Opacity": 0.83
+    },
+    {
+      "Glyph": "ice",
+      "X": 532,
+      "Y": 35,
+      "Size": 27,
+      "Opacity": 0.56
+    },
+    {
+      "Glyph": "star",
+      "X": 594,
+      "Y": 94,
+      "Size": 18,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 64,
+      "Y": 275,
+      "Size": 22,
+      "Opacity": 0.48
+    },
+    {
+      "Glyph": "glint",
+      "X": 559,
+      "Y": 300,
+      "Size": 21,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "glint",
+      "X": 729,
+      "Y": 153,
+      "Size": 16,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "star",
+      "X": 671,
+      "Y": 48,
+      "Size": 20,
+      "Opacity": 0.7
+    },
+    {
+      "Glyph": "ice",
+      "X": 930,
+      "Y": 254,
+      "Size": 19,
+      "Opacity": 0.46
+    }
+  ]
+}

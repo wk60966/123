@@ -1,0 +1,33 @@
+name: Windows verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, run WPF checks and xUnit, publish x64
+        shell: cmd
+        run: call Build-Release.cmd --no-pause
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Polaris-logs
+          path: |
+            *.log
+            TestResults/Release.trx
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Polaris-win-x64
+          path: Release_Build/Defense_Kit.zip
+          if-no-files-found: error
+          retention-days: 7

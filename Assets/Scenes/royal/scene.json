@@ -1,0 +1,97 @@
+{
+  "Id": "royal",
+  "Name": "Royal Christmas",
+  "Description": "Бордовый бархат, золотые подсвечники и хвоя.",
+  "BackgroundColor": "#390E12",
+  "AccentColor": "#FFE19F",
+  "WidgetsOnRight": true,
+  "SaladImageUri": "Assets/Scenes/classic/dish.png",
+  "Wallpaper": "Assets/Scenes/royal/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 786,
+      "Y": 41
+    },
+    "date": {
+      "X": 811,
+      "Y": 220
+    },
+    "greeting": {
+      "X": 790,
+      "Y": 277
+    },
+    "salad": {
+      "X": 674,
+      "Y": 405
+    },
+    "weather": {
+      "X": 825,
+      "Y": 343
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "glint",
+      "X": 720,
+      "Y": 69,
+      "Size": 31,
+      "Opacity": 0.94
+    },
+    {
+      "Glyph": "star",
+      "X": 765,
+      "Y": 40,
+      "Size": 16,
+      "Opacity": 0.55
+    },
+    {
+      "Glyph": "glint",
+      "X": 1181,
+      "Y": 51,
+      "Size": 24,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "star",
+      "X": 1215,
+      "Y": 102,
+      "Size": 17,
+      "Opacity": 0.75
+    },
+    {
+      "Glyph": "star",
+      "X": 730,
+      "Y": 325,
+      "Size": 20,
+      "Opacity": 0.6
+    },
+    {
+      "Glyph": "glint",
+      "X": 1197,
+      "Y": 305,
+      "Size": 22,
+      "Opacity": 0.95
+    },
+    {
+      "Glyph": "glint",
+      "X": 191,
+      "Y": 202,
+      "Size": 18,
+      "Opacity": 0.86
+    },
+    {
+      "Glyph": "star",
+      "X": 433,
+      "Y": 84,
+      "Size": 20,
+      "Opacity": 0.68
+    },
+    {
+      "Glyph": "glint",
+      "X": 574,
+      "Y": 396,
+      "Size": 18,
+      "Opacity": 0.76
+    }
+  ]
+}

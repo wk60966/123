@@ -1,0 +1,97 @@
+{
+  "Id": "alpine",
+  "Name": "Альпийское шале",
+  "Description": "Огонь камина и последние лучи солнца на вершинах.",
+  "BackgroundColor": "#2D1910",
+  "AccentColor": "#FFD6A0",
+  "WidgetsOnRight": false,
+  "SaladImageUri": "Assets/Scenes/winter/dish.png",
+  "Wallpaper": "Assets/Scenes/alpine/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 52,
+      "Y": 48
+    },
+    "date": {
+      "X": 77,
+      "Y": 227
+    },
+    "greeting": {
+      "X": 56,
+      "Y": 284
+    },
+    "salad": {
+      "X": 282,
+      "Y": 423
+    },
+    "weather": {
+      "X": 91,
+      "Y": 350
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 22,
+      "Y": 45,
+      "Size": 35,
+      "Opacity": 0.58
+    },
+    {
+      "Glyph": "glint",
+      "X": 86,
+      "Y": 69,
+      "Size": 19,
+      "Opacity": 0.83
+    },
+    {
+      "Glyph": "ice",
+      "X": 507,
+      "Y": 43,
+      "Size": 27,
+      "Opacity": 0.56
+    },
+    {
+      "Glyph": "star",
+      "X": 569,
+      "Y": 102,
+      "Size": 18,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 39,
+      "Y": 283,
+      "Size": 22,
+      "Opacity": 0.48
+    },
+    {
+      "Glyph": "glint",
+      "X": 534,
+      "Y": 308,
+      "Size": 21,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "glint",
+      "X": 704,
+      "Y": 161,
+      "Size": 16,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "star",
+      "X": 646,
+      "Y": 56,
+      "Size": 20,
+      "Opacity": 0.7
+    },
+    {
+      "Glyph": "ice",
+      "X": 905,
+      "Y": 262,
+      "Size": 19,
+      "Opacity": 0.46
+    }
+  ]
+}

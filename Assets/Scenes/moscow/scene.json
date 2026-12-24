@@ -1,0 +1,97 @@
+{
+  "Id": "moscow",
+  "Name": "Кремлёвская полночь",
+  "Description": "Москва в синих сумерках и фейерверк за окном.",
+  "BackgroundColor": "#0C1A3A",
+  "AccentColor": "#FFD398",
+  "WidgetsOnRight": false,
+  "SaladImageUri": "Assets/Scenes/winter/dish.png",
+  "Wallpaper": "Assets/Scenes/moscow/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 15,
+      "Y": 32
+    },
+    "date": {
+      "X": 40,
+      "Y": 211
+    },
+    "greeting": {
+      "X": 19,
+      "Y": 268
+    },
+    "salad": {
+      "X": 118,
+      "Y": 402
+    },
+    "weather": {
+      "X": 54,
+      "Y": 334
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 8,
+      "Y": 29,
+      "Size": 35,
+      "Opacity": 0.58
+    },
+    {
+      "Glyph": "glint",
+      "X": 67,
+      "Y": 53,
+      "Size": 19,
+      "Opacity": 0.83
+    },
+    {
+      "Glyph": "ice",
+      "X": 488,
+      "Y": 27,
+      "Size": 27,
+      "Opacity": 0.56
+    },
+    {
+      "Glyph": "star",
+      "X": 550,
+      "Y": 86,
+      "Size": 18,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 20,
+      "Y": 267,
+      "Size": 22,
+      "Opacity": 0.48
+    },
+    {
+      "Glyph": "glint",
+      "X": 515,
+      "Y": 292,
+      "Size": 21,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "glint",
+      "X": 685,
+      "Y": 145,
+      "Size": 16,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "star",
+      "X": 627,
+      "Y": 40,
+      "Size": 20,
+      "Opacity": 0.7
+    },
+    {
+      "Glyph": "ice",
+      "X": 886,
+      "Y": 246,
+      "Size": 19,
+      "Opacity": 0.46
+    }
+  ]
+}

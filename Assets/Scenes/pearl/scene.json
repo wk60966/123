@@ -1,0 +1,97 @@
+{
+  "Id": "pearl",
+  "Name": "White Luxury",
+  "Description": "Перламутр, белый мрамор и серебристая ель.",
+  "BackgroundColor": "#EDEBE9",
+  "AccentColor": "#554165",
+  "WidgetsOnRight": true,
+  "SaladImageUri": "Assets/Scenes/classic/dish.png",
+  "Wallpaper": "Assets/Scenes/pearl/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 756,
+      "Y": 58
+    },
+    "date": {
+      "X": 781,
+      "Y": 237
+    },
+    "greeting": {
+      "X": 760,
+      "Y": 294
+    },
+    "salad": {
+      "X": 642,
+      "Y": 412
+    },
+    "weather": {
+      "X": 795,
+      "Y": 360
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 705,
+      "Y": 86,
+      "Size": 31,
+      "Opacity": 0.94
+    },
+    {
+      "Glyph": "star",
+      "X": 750,
+      "Y": 57,
+      "Size": 16,
+      "Opacity": 0.55
+    },
+    {
+      "Glyph": "glint",
+      "X": 1166,
+      "Y": 68,
+      "Size": 24,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 1215,
+      "Y": 119,
+      "Size": 17,
+      "Opacity": 0.75
+    },
+    {
+      "Glyph": "star",
+      "X": 715,
+      "Y": 342,
+      "Size": 20,
+      "Opacity": 0.6
+    },
+    {
+      "Glyph": "glint",
+      "X": 1182,
+      "Y": 322,
+      "Size": 22,
+      "Opacity": 0.95
+    },
+    {
+      "Glyph": "ice",
+      "X": 176,
+      "Y": 219,
+      "Size": 18,
+      "Opacity": 0.86
+    },
+    {
+      "Glyph": "star",
+      "X": 418,
+      "Y": 101,
+      "Size": 20,
+      "Opacity": 0.68
+    },
+    {
+      "Glyph": "glint",
+      "X": 559,
+      "Y": 413,
+      "Size": 18,
+      "Opacity": 0.76
+    }
+  ]
+}

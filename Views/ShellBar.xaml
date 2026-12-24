@@ -1,0 +1,60 @@
+<UserControl x:Class="NovogodniyRabochiyStol.Views.ShellBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chrome="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Height="56">
+    <UserControl.Resources>
+        <Style x:Key="ModeTab" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+            <Setter Property="Padding" Value="11,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="Command" Value="{Binding ModeCommand}"/>
+            <Style.Triggers>
+                <Trigger Property="Tag" Value="{x:Static Visibility.Visible}">
+                    <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource CranberryBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="16,0,9,0" LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                    chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button Content="&#xE921;" Style="{StaticResource CaptionButton}" Click="Minimize" ToolTip="Свернуть"/>
+            <Button Content="&#xE922;" Style="{StaticResource CaptionButton}" Click="Maximize" ToolTip="Развернуть или восстановить"
+                    Visibility="{Binding IsCompact, Converter={StaticResource WhenFalse}}"/>
+            <Button Content="&#xE8BB;" Style="{StaticResource CaptionButton}" Click="CloseShell" ToolTip="Закрыть"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Right" Click="Report" Content="&#xE722;" Style="{StaticResource CaptionButton}"
+                AutomationProperties.Name="Снимки для отчёта" ToolTip="Снимок окна и сборка отчёта с рисунками"
+                chrome:WindowChrome.IsHitTestVisibleInChrome="True" Margin="0,0,5,0"/>
+        <Button DockPanel.Dock="Right" Click="OpenDiamond" Style="{StaticResource QuietButton}"
+                Margin="0,0,4,0" Padding="6" ToolTip="Палитра, поиск и студия · Ctrl+K" AutomationProperties.Name="Палитра и студия"
+                chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Path Data="M0,7 L5,1 15,1 20,7 10,19 Z M0,7 L20,7 M5,1 L10,19 15,1"
+                  Fill="{DynamicResource CranberryBrush}" Stroke="{DynamicResource OnAccentBrush}" StrokeThickness=".8" />
+        </Button>
+        <ComboBox DockPanel.Dock="Right" Width="140" VerticalAlignment="Center" FontSize="13"
+                  Margin="0,0,4,0" ToolTip="Цветовая тема · полная палитра по кнопке с ромбом" AutomationProperties.Name="Цветовая тема"
+                  ItemsSource="{Binding Settings.ShellThemes}" SelectedValuePath="Id" DisplayMemberPath="Name"
+                  SelectedValue="{Binding Editor.Advanced.Theme, Mode=TwoWay}"
+                  chrome:WindowChrome.IsHitTestVisibleInChrome="True"/>
+        <Border DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="10" BorderThickness="1" Padding="3"
+                BorderBrush="{DynamicResource LineBrush}" Margin="0,0,16,0"
+                Visibility="{Binding IsCompact, Converter={StaticResource WhenFalse}}"
+                chrome:WindowChrome.IsHitTestVisibleInChrome="True">
+            <StackPanel Orientation="Horizontal" IsEnabled="{Binding Desktop.CanEdit}">
+                <Button Content="Компактный" Style="{StaticResource ModeTab}" CommandParameter="Compact"/>
+                <Button Content="Стандартный" Style="{StaticResource ModeTab}" CommandParameter="Standard" Tag="{Binding IsStandard, Converter={StaticResource BoolToVisibility}}"/>
+                <Button Content="Расширенный" Style="{StaticResource ModeTab}" CommandParameter="Expanded" Tag="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}"/>
+            </StackPanel>
+        </Border>
+        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Path Data="M12,0 L12,24 M1.6,6 L22.4,18 M1.6,18 L22.4,6 M8,3 L12,7 16,3 M8,21 L12,17 16,21 M2,11 L7,9 6,4 M18,4 L17,9 22,11 M2,13 L7,15 6,20 M18,20 L17,15 22,13"
+                  Stroke="{DynamicResource CranberryBrush}" StrokeThickness="1.7" StrokeLineJoin="Round" Width="26" Height="26"/>
+            <TextBlock Text="Новогодний рабочий стол" Visibility="{Binding IsCompact, Converter={StaticResource WhenFalse}}" FontSize="15" FontWeight="SemiBold" Margin="10,0"
+                       Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+        </Viewbox>
+    </DockPanel>
+</UserControl>

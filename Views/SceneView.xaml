@@ -1,0 +1,109 @@
+<UserControl x:Class="NovogodniyRabochiyStol.Views.SceneView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:NovogodniyRabochiyStol.Views.Controls"
+    Focusable="False" Background="Transparent">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleIf"/>
+    </UserControl.Resources>
+    <Grid ClipToBounds="True">
+        <Border Background="{Binding BackgroundBrush}" IsHitTestVisible="False"
+              Visibility="{Binding DrawBackdrop, Converter={StaticResource VisibleIf}}"/>
+        <Grid x:Name="BackgroundLayers" ClipToBounds="True">
+        <controls:EffectsSurface PulseActive="{Binding PulseActive}" Plan="{Binding Plan}" IsPaused="{Binding IsSnowPaused}"/>
+        <controls:SnowCanvas x:Name="Particles" IsActive="{Binding ShowSnow}" IsPaused="{Binding IsSnowPaused}"
+            Intensity="{Binding SnowIntensity}" FrameRate="{Binding SnowFps}"
+            Wind="{Binding SnowWind}" SizeScale="{Binding SnowSizeScale}"/>
+        </Grid>
+        <Viewbox Stretch="Uniform" IsHitTestVisible="{Binding IsEditable}">
+            <Grid x:Name="Design" Width="1280" Height="720">
+            <controls:AtlasSurface Width="1280" Height="720" Movie="{Binding Director}" Still="{Binding OrbitStill}" Paused="{Binding IsSnowPaused}" Permanent="{Binding OrbitPoster}"/>
+            <controls:OrbitLayer Width="1280" Height="720" Score="{Binding Constellation}" Paused="{Binding IsSnowPaused}"
+                 Stationary="{Binding OrbitStill}" Poster="{Binding OrbitPoster}"/>
+            <ItemsControl ItemsSource="{Binding Widgets}" Width="1280" Height="720" ClipToBounds="True" SnapsToDevicePixels="True">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><Canvas/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Panel.ZIndex" Value="{Binding Stack}"/>
+                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                        <Setter Property="controls:LayerMotion.Show" Value="{Binding Rendered}"/>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Width="{Binding Width}" Height="{Binding Height}" Background="Transparent" RenderTransform="{Binding Motion}"
+                              MouseLeftButtonDown="BeginMove" MouseMove="ContinueMove"
+                              MouseLeftButtonUp="EndMove" LostMouseCapture="LostCapture">
+                            <Grid Opacity="{Binding Alpha}" IsHitTestVisible="False" ClipToBounds="True"
+                                  Visibility="{Binding HasSurface, Converter={StaticResource VisibleIf}}">
+                                <controls:FrostPane Margin="4" Fallback="{Binding Frost}"
+                                        Visibility="{Binding Glass, Converter={StaticResource VisibleIf}}">
+                                    <controls:FrostPane.Effect><BlurEffect Radius="{Binding GlassRadius}"/></controls:FrostPane.Effect>
+                                </controls:FrostPane>
+                                <Border CornerRadius="18" Background="{Binding Surface}"
+                                        BorderBrush="{Binding Edge}" BorderThickness="1.5"/>
+                            </Grid>
+                            <Viewbox Stretch="Fill" IsHitTestVisible="False"
+                                     Visibility="{Binding IsImage, Converter={StaticResource VisibleIf}}">
+                                <Canvas Width="380" Height="260">
+                                    <Ellipse Width="364" Height="72" Canvas.Left="8" Canvas.Top="186">
+                                        <Ellipse.Fill>
+                                            <RadialGradientBrush>
+                                                <GradientStop Color="#B0090711" Offset="0"/>
+                                                <GradientStop Color="#630F0813" Offset=".63"/>
+                                                <GradientStop Color="#000F0813" Offset="1"/>
+                                            </RadialGradientBrush>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                </Canvas>
+                            </Viewbox>
+                            <Image Source="{Binding Picture}" Stretch="Uniform" Margin="10"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Visibility="{Binding IsImage, Converter={StaticResource VisibleIf}}">
+                                <Image.Effect>
+                                    <DropShadowEffect ShadowDepth="7" BlurRadius="15" Color="#180D10" Opacity=".56"/>
+                                </Image.Effect>
+                            </Image>
+                            <Path RenderTransformOrigin=".5,.5" RenderTransform="{Binding Spin}" Data="{Binding Shape}" Fill="{Binding Ink}" Margin="5" Stretch="Uniform"
+                                  Opacity="{Binding InkOpacity}" Visibility="{Binding IsOrnament, Converter={StaticResource VisibleIf}}"/>
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="6"
+                                     Visibility="{Binding PlainText, Converter={StaticResource VisibleIf}}">
+                                <TextBlock Text="{Binding DisplayText}" Foreground="{Binding Ink}"
+                                    FontFamily="{Binding Font}" FontSize="{Binding Size}" FontWeight="SemiBold"
+                                    TextAlignment="Center" TextWrapping="Wrap" MaxWidth="{Binding TextWidth}"
+                                    Opacity="{Binding InkOpacity}" Background="Transparent" Effect="{Binding Halo}"/>
+                            </Viewbox>
+                            <controls:ClockDisplay Reading="{Binding DisplayText, Mode=OneWay}"
+                                Effect="{Binding ClockEffect}" IsHitTestVisible="False" Margin="4"
+                                Visibility="{Binding IsClock, Converter={StaticResource VisibleIf}}"/>
+                            <Border BorderBrush="#A981E6FF" BorderThickness="2" CornerRadius="12"
+                                IsHitTestVisible="False" Visibility="{Binding Marked, Converter={StaticResource VisibleIf}}"/>
+                            <Thumb Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                Visibility="{Binding Resizable, Converter={StaticResource VisibleIf}}" Cursor="SizeNWSE"
+                                DragStarted="BeginSize" DragDelta="ResizeItem" DragCompleted="FinishSize">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Ellipse Fill="#DAF9FF" Stroke="#204671" StrokeThickness="2"/>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <controls:StudioOverlay/>
+            <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                <Border x:Name="VerticalGuide" Width="1.5" Height="720" Background="#B1A2F4FF" Visibility="Collapsed"/>
+                <Border x:Name="HorizontalGuide" Width="1280" Height="1.5" Background="#B1A2F4FF" Visibility="Collapsed"/>
+                <Border x:Name="Coordinates" Visibility="Collapsed" Background="#EB0A182B" BorderBrush="#87CFEBFF"
+                        Padding="10,4" BorderThickness="1" CornerRadius="7">
+                    <TextBlock x:Name="PositionReadout" Foreground="#F6FAFF" FontSize="20" FontFamily="Consolas"/>
+                </Border>
+            </Canvas>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>

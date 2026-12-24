@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Version>100.0.0</Version>
+    <Product>Новогодний рабочий стол Windows</Product>
+    <Authors>Макаренко Владислав Владимирович</Authors>
+    <Description>Конструктор зимнего оформления рабочего стола</Description>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Atlas/**;Lab/**;Portable/**;Rescue/**;Release_Build/**;TestResults/**;publish/**</DefaultItemExcludes>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NovogodniyRabochiyStol</RootNamespace>
+    <AssemblyName>NovogodniyRabochiyStol</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Atlas/Atlas.csproj" />
+    <InternalsVisibleTo Include="NovogodniyRabochiyStol.Tests" />
+    <Compile Remove="Tests\**" />
+    <EmbeddedResource Remove="Tests\**" />
+    <None Remove="Tests\**" />
+    <Page Remove="Tests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <EmbeddedResource Include="Polaris-100.html" LogicalName="Winter.Polaris" />
+    <EmbeddedResource Include="Rendering/Color.hlsl" LogicalName="Winter.Color.hlsl" />
+    <EmbeddedResource Include="Assets/Scenes/*/*.json;Assets/Scenes/*/*.jpg;Assets/Scenes/*/*.png" />
+    <EmbeddedResource Include="Assets/Sounds/*.wav">
+      <LogicalName>Winter.Sounds.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <Resource Include="Assets\**\*.png" />
+    <Resource Remove="Assets/Scenes/**/*.png" />
+  </ItemGroup>
+
+</Project>

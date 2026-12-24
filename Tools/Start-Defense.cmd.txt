@@ -1,0 +1,20 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+pushd "%~dp0" || exit /b 1
+set "exe=NovogodniyRabochiyStol.exe"
+echo Checking the extracted application before offline launch...
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $line=[IO.File]::ReadAllText([IO.Path]::GetFullPath('SHA256.txt')).Trim(); $hash=(Get-FileHash -LiteralPath $env:exe -Algorithm SHA256).Hash; if ($line -cne ($hash+'  '+$env:exe)) { throw 'Checksum mismatch.' }"
+if errorlevel 1 goto failed
+if not errorlevel 0 goto failed
+if /I "%~1"=="--check-only" goto ok
+echo Weather cache only. Enable Defense mode manually in the application.
+start "" "%CD%\%exe%" --rehearsal
+if errorlevel 1 goto failed
+:ok
+popd
+exit /b 0
+:failed
+echo Cannot verify or launch the EXE. Extract the complete trusted ZIP again.
+popd
+if /I not "%~1"=="--check-only" pause
+exit /b 1

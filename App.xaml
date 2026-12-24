@@ -1,0 +1,33 @@
+<Application x:Class="NovogodniyRabochiyStol.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NovogodniyRabochiyStol.ViewModels"
+             xmlns:views="clr-namespace:NovogodniyRabochiyStol.Views"
+             xmlns:helpers="clr-namespace:NovogodniyRabochiyStol.Helpers"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Assets/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <helpers:HiddenWhenTrue x:Key="WhenFalse"/>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <helpers:HexColorToBrushConverter x:Key="HexToBrush" />
+            <helpers:BoolToAlignmentConverter x:Key="RightToAlignment" />
+
+            <DataTemplate DataType="{x:Type vm:TemplatesViewModel}">
+                <views:TemplatesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:EditorViewModel}">
+                <views:EditorView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DesktopViewModel}">
+                <views:DesktopView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

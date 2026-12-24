@@ -1,0 +1,466 @@
+<UserControl x:Class="NovogodniyRabochiyStol.Views.EditorView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:NovogodniyRabochiyStol.Views"
+    xmlns:controls="clr-namespace:NovogodniyRabochiyStol.Views.Controls"
+    AllowDrop="True" PreviewDragOver="HoverPackage" PreviewDrop="DropPackage"
+    SizeChanged="MeasureWorkspace" Loaded="WorkspaceLoaded"
+    IsEnabled="{Binding DataContext.Desktop.CanEdit, RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
+    <UserControl.Resources>
+        <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+        </Style>
+        <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock" BasedOn="{StaticResource MutedTextStyle}">
+            <Setter Property="Margin" Value="0,6,0,4"/>
+        </Style>
+        <DataTemplate x:Key="ProControls">
+            <StackPanel Margin="0,0,6,0">
+                <Button Content="Карта мониторов" Click="MapDisplays" Style="{StaticResource Small}"/>
+                <TextBlock Text="Графика" FontSize="17" FontWeight="SemiBold"/>
+                <Button Style="{StaticResource Small}" Content="Автоподбор качества" Click="Optimize"/>
+                <Button Content="Замер нагрузки" Click="OpenPerformance" Style="{StaticResource Small}"/>
+                <CheckBox Content="Счётчики сцены" IsChecked="{Binding Metrics}" />
+                <TextBlock Text="{Binding Performance}" TextWrapping="Wrap" FontSize="12"
+                    Visibility="{Binding Metrics, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource Hint}"/>
+                <TextBlock Text="{Binding RenderingTier}" Style="{StaticResource Hint}" FontSize="12"/>
+                <TextBlock Text="Предел FPS" Style="{StaticResource LabelStyle}"/>
+                <ComboBox ItemsSource="{Binding FrameRates}" SelectedItem="{Binding Advanced.SnowFps}"/>
+                <CheckBox Content="Пауза в играх" IsChecked="{Binding Advanced.PauseOnFullscreen}" />
+                <CheckBox Content="Пауза от батареи" IsChecked="{Binding PauseOnBattery}" />
+                <TextBlock Text="Пауза анимации" Visibility="{Binding Preview.IsSnowPaused, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource Hint}"/>
+                <TextBlock Text="Движение отключено в настройках" TextWrapping="Wrap" Visibility="{Binding Advanced.ReduceMotion, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource Hint}"/>
+                <Button Content="Зимний вечер" Command="{Binding EveningCommand}" Style="{StaticResource Small}" Margin="0,8,0,6" ToolTip="Включить тёплые огни, цвет, переход и параллакс"/>
+                <Button Content="Сброс эффектов" Command="{Binding ResetEffectsCommand}" Style="{StaticResource Small}" ToolTip="Сбросить цвет, движение, паузу от батареи и выбор видео"/>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Обработка фона" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <CheckBox Content="Цвет и размытие" IsChecked="{Binding ColorEnabled}" />
+                <StackPanel IsEnabled="{Binding ColorEnabled}">
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Brightness, StringFormat='Яркость   {0}%'}"/>
+                    <Slider Minimum="-100" Maximum="100" Value="{Binding Brightness}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Contrast, StringFormat='Контраст   {0}%'}"/>
+                    <Slider Minimum="0" Maximum="200" Value="{Binding Contrast}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Saturation, StringFormat='Насыщенность   {0}%'}"/>
+                    <Slider Minimum="0" Maximum="200" Value="{Binding Saturation}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Blur, StringFormat='Размытие   {0} DIP'}"/>
+                    <Slider Minimum="0" Maximum="24" Value="{Binding Blur}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <CheckBox Content="Цвет на CPU" IsChecked="{Binding SoftwareColor}" />
+                    <TextBlock Text="{Binding Preview.ColorStatus}" TextWrapping="Wrap" Style="{StaticResource Hint}" FontSize="12"/>
+                </StackPanel>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Движение" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <CheckBox Content="Плавные переходы" IsChecked="{Binding Fade}" ToolTip="Смена фона и плавное появление или скрытие слоёв"/>
+                <StackPanel IsEnabled="{Binding Fade}">
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding FadeMs, StringFormat='Переход   {0} мс'}"/>
+                    <Slider Minimum="100" Maximum="2500" Value="{Binding FadeMs}" TickFrequency="50" IsSnapToTickEnabled="True"/>
+                </StackPanel>
+                <CheckBox Content="Параллакс" IsChecked="{Binding Parallax}" />
+                <StackPanel IsEnabled="{Binding Parallax}">
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Depth, StringFormat='Глубина   {0}'}"/>
+                    <Slider Minimum="1" Maximum="36" Value="{Binding Depth}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                </StackPanel>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Гирлянда" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBlock Text="Атмосфера" Style="{StaticResource Hint}"/>
+                <CheckBox Content="Шлейф курсора" IsChecked="{Binding Trail}" ToolTip="Искры гаснут при остановке курсора"/>
+                <ComboBox ItemsSource="{Binding TrailChoices}" SelectedIndex="{Binding TrailIndex}" IsEnabled="{Binding Trail}" Margin="0,3,0,8"/>
+                <CheckBox Content="Запотевшее стекло" IsChecked="{Binding Mist}" ToolTip="Проведите курсором по стеклу, чтобы оставить след"/>
+                <CheckBox Content="Отклик украшений" IsChecked="{Binding Toys}"/>
+                <CheckBox Content="Отражения огней" IsChecked="{Binding Reflections}" ToolTip="Включите гирлянду"/>
+                <CheckBox Content="Ель на переднем плане" IsChecked="{Binding Tree}"/>
+                <CheckBox Content="Световые лучи" IsChecked="{Binding Rays}"/>
+                <CheckBox Content="Блики объектива" IsChecked="{Binding Lens}"/>
+                <CheckBox Content="Иней по краям" IsChecked="{Binding Frost}"/>
+                <StackPanel controls:LayerMotion.Reveal="True" Visibility="{Binding Frost, Converter={StaticResource BoolToVisibility}}">
+                    <CheckBox Content="По температуре" IsChecked="{Binding FrostWeather}" ToolTip="Использует данные включённой погоды. Без них действует ручное значение."/>
+                    <TextBlock Text="{Binding FrostAmount, StringFormat='Вручную  ·  {0}%'}" Style="{StaticResource Hint}"/>
+                    <Slider Minimum="0" Maximum="100" Value="{Binding FrostAmount}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock Text="{Binding FrostStatus}" Style="{StaticResource Hint}" TextWrapping="Wrap" FontSize="12"/>
+                </StackPanel>
+                <TextBlock Text="SIGNATURE   /   ДВИЖЕНИЕ" Style="{StaticResource LabelStyle}"/>
+                <CheckBox Content="Сугробы" IsChecked="{Binding Banks}" ToolTip="Оседание включённого снега на краях карточек и внизу экрана"/>
+                <CheckBox Content="Ветер от мыши" IsChecked="{Binding Gusts}" ToolTip="При включённом снеге"/>
+                <CheckBox Content="Таяние инея" IsChecked="{Binding Thaw}" ToolTip="Проведите курсором по включённому инею"/>
+                <CheckBox Content="Отклик огней" IsChecked="{Binding ReactiveLights}" ToolTip="Включите гирлянду и проведите курсором у лампочек"/>
+                <CheckBox Content="Адаптивный FPS" IsChecked="{Binding Adaptive}" ToolTip="Меняет временный предел обновления снегопада и эффектов"/>
+                <CheckBox Content="Симулятор света" IsChecked="{Binding SunDial}" ToolTip="Имеет приоритет над автоматическим освещением"/>
+                <StackPanel controls:LayerMotion.Reveal="True" Visibility="{Binding SunDial, Converter={StaticResource BoolToVisibility}}">
+                    <Slider Minimum="0" Maximum="100" Value="{Binding SunPosition}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <UniformGrid Columns="3">
+                        <Button Style="{StaticResource QuietButton}" Padding="0,5" FontSize="12" Command="{Binding SunCommand}" CommandParameter="0" Content="День"/>
+                        <Button Style="{StaticResource QuietButton}" Padding="0,5" FontSize="12" Command="{Binding SunCommand}" CommandParameter="50" Content="Закат"/>
+                        <Button Style="{StaticResource QuietButton}" Padding="0,5" FontSize="12" Command="{Binding SunCommand}" CommandParameter="100" Content="Ночь"/>
+                    </UniformGrid>
+                </StackPanel>
+                <CheckBox Content="Живая открытка" IsChecked="{Binding Cinema}" ToolTip="Только для встроенного фона"/>
+                <CheckBox Content="Северное сияние" IsChecked="{Binding Aurora}"/>
+                <CheckBox Content="Свет по времени суток" IsChecked="{Binding Daylight}"/>
+                <CheckBox Content="Живое стекло" IsChecked="{Binding LiveGlass}" ToolTip="Размывать кадр под матовыми виджетами"/>
+                <CheckBox Content="Погода в сцене" IsChecked="{Binding WeatherSync}" ToolTip="Включите слой погоды. Снег, звёзды и ветер следуют прогнозу."/>
+                <CheckBox Content="Огни" IsChecked="{Binding Garland}" />
+                <StackPanel IsEnabled="{Binding Garland}">
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Glow, StringFormat='Свечение   {0}%'}"/>
+                    <Slider Minimum="0" Maximum="100" Value="{Binding Glow}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Tempo, StringFormat='Темп   {0}%'}"/>
+                    <Slider Minimum="20" Maximum="200" Value="{Binding Tempo}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                </StackPanel>
+                <TextBlock Text="Декор скрыт в режиме фото" TextWrapping="Wrap" Visibility="{Binding PhotoOnly, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource Hint}"/>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Дополнения" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <CheckBox Content="Плейлист фонов" IsChecked="{Binding Playlist}"/>
+                <StackPanel Visibility="{Binding Playlist, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="Чередуются два встроенных фона. Свои обои и видео имеют приоритет." Style="{StaticResource Hint}" FontSize="12"/>
+                    <TextBlock Text="{Binding PlaylistSeconds, StringFormat='Интервал   {0} с'}" Style="{StaticResource Hint}"/>
+                    <Slider Minimum="15" Maximum="600" TickFrequency="15" IsSnapToTickEnabled="True" Value="{Binding PlaylistSeconds}"/>
+                </StackPanel>
+                <Button Content="{Binding PulseCaption}" Command="{Binding PulseCommand}" Style="{StaticResource Small}"/>
+                <TextBlock Text="{Binding PulseStatus}" Style="{StaticResource Hint}" TextWrapping="Wrap" FontSize="12"/>
+                <CheckBox Content="Волна курантов" IsChecked="{Binding ChimeMeter}" ToolTip="Визуализация звуковой дорожки во время теста поздравления"/>
+                <CheckBox Content="Горячие клавиши" IsChecked="{Binding Shortcuts}"/>
+                <TextBlock Text="Ctrl+D — демо, Ctrl+L — надпись, Ctrl+P — просмотр, Ctrl+S — сохранить, Ctrl+Z и Ctrl+Y — история, F11 — моя сцена."
+                           Style="{StaticResource Hint}" FontSize="12" Visibility="{Binding Shortcuts, Converter={StaticResource BoolToVisibility}}"/>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Видеообои" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBlock Text="{Binding VideoName}" TextWrapping="Wrap" Style="{StaticResource Hint}" FontSize="12"/>
+                <Button Content="Выбрать видео" Command="{Binding ChooseVideoCommand}" Style="{StaticResource Small}" />
+                <CheckBox Content="Воспроизвести" IsChecked="{Binding Video}" IsEnabled="{Binding HasVideo}"/>
+                <TextBlock Text="{Binding Preview.VideoStatus}" TextWrapping="Wrap" Style="{StaticResource Hint}" FontSize="12"/>
+                <Button Content="Убрать видео" Command="{Binding ClearVideoCommand}" Style="{StaticResource Small}" IsEnabled="{Binding HasVideo}"/>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14,0,10"/>
+                <TextBlock Text="Снег" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBlock Text="Ветер" Style="{StaticResource LabelStyle}"/>
+                <Slider Minimum="-100" Maximum="100" Value="{Binding Advanced.SnowWind}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock Text="{Binding Advanced.SnowWindText}" Style="{StaticResource Hint}"/>
+                <TextBlock Text="Размер снежинок" Style="{StaticResource LabelStyle}"/>
+                <Slider Minimum="50" Maximum="200" Value="{Binding Advanced.SnowSize}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                <TextBlock Text="{Binding Advanced.SnowSizeText}" Style="{StaticResource Hint}"/>
+                <Button Content="Сбросить снег" Command="{Binding ResetSnowCommand}" Style="{StaticResource Small}" Margin="0,10,0,0"/>
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,18,0,12"/>
+                <TextBlock Text="Выбранный слой" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Preview.Selected.Name}" TextWrapping="Wrap" Style="{StaticResource Hint}"/>
+                <TextBlock Text="Координаты на сцене 1280 × 720" Style="{StaticResource Hint}"/>
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,4,0">
+                        <TextBlock Text="X" Style="{StaticResource Hint}"/>
+                        <TextBox Text="{Binding Preview.Selected.X, StringFormat=F0, UpdateSourceTrigger=LostFocus}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Y" Style="{StaticResource Hint}"/>
+                        <TextBox Text="{Binding Preview.Selected.Y, StringFormat=F0, UpdateSourceTrigger=LostFocus}"/>
+                    </StackPanel>
+                </UniformGrid>
+                <TextBlock Text="Размер" Style="{StaticResource Hint}"/>
+                <TextBox Text="{Binding Preview.Selected.Size, UpdateSourceTrigger=LostFocus}"/>
+                <TextBlock Text="Подтвердите ввод клавишей Tab." Style="{StaticResource Hint}" FontSize="12"/>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top"
+            DataContext="{Binding DataContext.Desktop, RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
+            <DockPanel Margin="0,0,0,10">
+                <TextBlock Text="Редактор" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
+                <Button Content="{Binding DataContext.Demo.Caption, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Command="{Binding DataContext.Demo.ToggleCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                           ToolTip="Разовый тест с курантами даже при отключённых звуках. Громкость 0 для показа без звука."
+                           Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" FontSize="13" Margin="4,2" DockPanel.Dock="Right" />
+                        <TextBlock Text="{Binding Mode}" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap"
+                           VerticalAlignment="Center" Foreground="{DynamicResource CranberryBrush}"/>
+            </DockPanel>
+            <WrapPanel>
+                <Button Content="{Binding DefenseCaption}" Command="{Binding DefenseCommand}" Style="{StaticResource Small}"
+                    ToolTip="Без системной установки. Закрытие окна остановит слой."/>
+                <Button Content="Режиссёр" Click="OpenDirector" Style="{StaticResource Action}" ToolTip="Слои, ключевые кадры и расписание"/>
+                <Button Content="Предпросмотр" Command="{Binding PreviewCommand}" Style="{StaticResource Small}"
+                        ToolTip="Запомнить текущий проект. Дальнейшие правки можно отменить клавишей Esc."/>
+                <Button Content="Живое редактирование" Command="{Binding LiveCommand}" Style="{StaticResource Small}"/>
+                <Button Content="В проект" Command="{Binding AcceptCommand}" Style="{StaticResource Small}"
+                        ToolTip="Оставить правки в проекте и убрать временный слой"/>
+                <Button Content="Отмена" Command="{Binding CancelCommand}" Style="{StaticResource Small}" ToolTip="Esc"/>
+                <Button Content="{Binding ApplyCaption}" Command="{Binding ApplyCommand}" Style="{StaticResource Action}"/>
+            </WrapPanel>
+            <TextBlock Text="{Binding StatusText}" MaxHeight="38" TextTrimming="CharacterEllipsis" ToolTip="{Binding StatusText}" Style="{StaticResource Hint}" Margin="0,0,0,10"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding SaveStatus}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding SaveStatus}" Style="{StaticResource Hint}"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="276"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid Margin="0,0,14,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="3*" MinHeight="130"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="2*" MinHeight="96"/>
+                </Grid.RowDefinitions>
+                <Border Background="#101926" CornerRadius="14" Padding="6">
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="1280" Height="720">
+                            <views:SceneView x:Name="Studio" DataContext="{Binding Preview}"/>
+                            <controls:PerformanceMeter Width="394" Height="82" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                 Margin="14" Visibility="{Binding Preview.Meter, Converter={StaticResource BoolToVisibility}}"/>
+                            <controls:CelebrationCanvas Meter="{Binding ChimeMeter}" Visibility="{Binding DataContext.Demo.Active, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Converter={StaticResource BoolToVisibility}}"/>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+                <TextBlock Grid.Row="1" Style="{StaticResource Hint}"
+                           TextWrapping="Wrap" Text="Ctrl + щелчок — группа · Shift — без привязки · угол — размер"/>
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,8,0">
+                        <WrapPanel>
+                            <Button Style="{StaticResource Small}" Content="↶ Шаг назад" Command="{Binding UndoCommand}"/>
+                            <Button Style="{StaticResource Small}" Content="↷ Повторить" Command="{Binding RedoCommand}"/>
+                            <CheckBox Content="Защита контраста" IsChecked="{Binding ContrastGuard}" ToolTip="Ореол зависит от яркости и неоднородности участка под текстом"/>
+                            <CheckBox Content="Направляющие" IsChecked="{Binding Preview.Snap}" VerticalAlignment="Center"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <CheckBox Content="FPS и память" IsChecked="{Binding Preview.Meter}" VerticalAlignment="Center"
+                                ToolTip="События отрисовки WPF, 95-й процентиль интервала, рабочая память процесса. Графики за 42 отсчёта."/>
+                            <CheckBox Content="Сетка" IsChecked="{Binding Preview.GridSnap}" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding Preview.GridUnits}" SelectedIndex="{Binding Preview.GridIndex}"
+                                      Width="78" Margin="4" ToolTip="Шаг в координатах сцены. Направляющие уточняют привязку. Shift отключает обе."/>
+                            <CheckBox Content="Поля и пересечения" IsChecked="{Binding Preview.Warnings}" VerticalAlignment="Center"
+                                ToolTip="Слева и снизу показаны условные зоны под ярлыки и панель задач. Контур отмечает пересечение текстовых блоков."/>
+                        </WrapPanel>
+                        <Expander Header="Выравнивание и интервалы" Foreground="{DynamicResource TextBrush}" Margin="2,4,0,6">
+                            <StackPanel Margin="2,4">
+                                <TextBlock Text="Один слой — по сцене, несколько — по выделению. Для интервалов выберите от трёх слоёв с Ctrl." Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource Small}" Content="Слева" Tag="Left" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="По центру X" Tag="MiddleX" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="Справа" Tag="Right" Click="ArrangeLayers"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource Small}" Content="Сверху" Tag="Top" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="По центру Y" Tag="MiddleY" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="Снизу" Tag="Bottom" Click="ArrangeLayers"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource Small}" Content="Интервалы X" Tag="SpaceX" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="Интервалы Y" Tag="SpaceY" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="В центр сцены" Tag="Center" Click="ArrangeLayers"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Button Style="{StaticResource Small}" Content="←" Tag="West" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="↑" Tag="North" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="↓" Tag="South" Click="ArrangeLayers"/>
+                                    <Button Style="{StaticResource Small}" Content="→" Tag="East" Click="ArrangeLayers"/>
+                                    <TextBlock Style="{StaticResource Hint}" Text="Шаг 1 · с Shift 10" VerticalAlignment="Center"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Expander>
+                        <WrapPanel>
+                            <Button Style="{StaticResource Action}" Content="Премьера" Click="LaunchShowcase" ToolTip="Авторский показ с выбором сцен и финальной подписью"/>
+                            <Button Style="{StaticResource Small}" Content="Мои проекты" Click="Library"/>
+                            <Button Style="{StaticResource Small}" Content="До / После" Click="Compare"/>
+                            <Button Style="{StaticResource Small}" Content="PNG 4K" Click="ExportPoster" ToolTip="Текущая композиция на фотофоне, включая видимые часы и надписи"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Style="{StaticResource Small}" Content="Полярис · 100" Click="OpenPolaris" ToolTip="Открыть автономную студию в браузере. Экспортируйте .nrst и откройте его здесь."/>
+                            <Button Style="{StaticResource Small}" Content="Карточки" Click="OrbitCards"/>
+                            <Button Style="{StaticResource Small}" Content="История и звёзды" Click="SessionTimeline"/>
+                            <Button Style="{StaticResource Small}" Content="Открыть сцену" ToolTip="Также можно перетащить в редактор файл .nrst, .zip или .winter" Command="{Binding ImportCommand}"/>
+                            <Button Style="{StaticResource Small}" Content="Экспорт .nrst / ZIP" Command="{Binding ExportCommand}"/>
+                            <Button Style="{StaticResource Small}" Content="Моя сцена · на весь экран" Click="Rehearse" ToolTip="F11 при включённых клавишах. Стрелки меняют свет, пробел запускает салют. Esc для возврата."/>
+                            <Button Style="{StaticResource Action}" Content="Показ · 60 с" ToolTip="Автономно, с курантами. Для тишины установите громкость 0. Esc для выхода." Click="PresentShow"/>
+                        </WrapPanel>
+                        <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}"
+                                  DisplayMemberPath="Name" Padding="6" Margin="0,4,0,8"/>
+                        <WrapPanel>
+                            <Button Content="Свои обои" Command="{Binding ChooseWallpaperCommand}" Style="{StaticResource Small}"/>
+                            <Button Content="Фон шаблона" Command="{Binding ClearWallpaperCommand}" Style="{StaticResource Small}"/>
+                            <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource Action}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding WallpaperName}" Style="{StaticResource Hint}"/>
+                        <CheckBox Content="Свои обои без блюда и декора" IsChecked="{Binding PhotoOnly}"
+                                  Visibility="{Binding HasCustomWallpaper, Converter={StaticResource BoolToVisibility}}"/>
+                        <ContentControl controls:LayerMotion.Reveal="True" Content="{Binding}" ContentTemplate="{StaticResource ProControls}"
+                                        Visibility="{Binding ProInline, Converter={StaticResource BoolToVisibility}}" Margin="0,12,0,6"/>
+                        <DockPanel Margin="0,6">
+                            <CheckBox Content="Снег" IsChecked="{Binding ShowSnow}" Width="122"/>
+                            <ComboBox ItemsSource="{Binding IntensityOptions}" SelectedIndex="{Binding SelectedIntensityIndex}"
+                                      IsEnabled="{Binding ShowSnow}" Padding="6"/>
+                        </DockPanel>
+                        <TextBlock Text="Время и дата" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding TimeFormats}" SelectedValuePath="Id" DisplayMemberPath="Name"
+                                  SelectedValue="{Binding TimeFormat}" Padding="6"/>
+                        <CheckBox Content="Показывать секунды" IsChecked="{Binding ShowSeconds}"/>
+                        <Button Content="Восстановить часы" Command="{Binding RestoreClockCommand}" Style="{StaticResource Small}"
+                                Margin="0,0,0,6" ToolTipService.ShowOnDisabled="True"
+                                ToolTip="Вернуть часы на место, включить автоцвет и формат 24 ч с секундами. Сначала снимите замок со слоя. Отмена — Ctrl+Z."/>
+                        <ComboBox ItemsSource="{Binding DateFormats}" SelectedValuePath="Id" DisplayMemberPath="Name"
+                                  SelectedValue="{Binding DateFormat}" Padding="6"/>
+                        <TextBlock Text="Погода · населённый пункт" Style="{StaticResource LabelStyle}"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Обновить" Command="{Binding RefreshWeatherCommand}"
+                                    Style="{StaticResource Small}" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" MaxLength="80"/>
+                        </DockPanel>
+                        <CheckBox Content="Только кэш до выхода" IsChecked="{Binding OfflineWeather}" ToolTip="Запретить запросы к Open-Meteo для редактора и рабочего стола в этом сеансе"/>
+                        <TextBlock Text="{Binding WeatherStatus}" TextWrapping="Wrap" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+            <Border Grid.Column="2" Width="232" Margin="12,0,0,0" Padding="12" Background="{DynamicResource CardBrush}"
+                    CornerRadius="14" Visibility="{Binding ProSide, Converter={StaticResource BoolToVisibility}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ContentControl controls:LayerMotion.Reveal="True" Content="{Binding}" ContentTemplate="{StaticResource ProControls}"/>
+                </ScrollViewer>
+            </Border>
+            <Border Grid.Column="1" Background="{DynamicResource CardBrush}" CornerRadius="14" Padding="12">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button Content="+ Надпись" Command="{Binding AddLabelCommand}"
+                                DockPanel.Dock="Right" Style="{StaticResource Small}" Margin="0,0,0,5"/>
+                        <TextBlock Text="Слои" Style="{StaticResource LabelStyle}" Margin="0,4,0,0"/>
+                    </DockPanel>
+                    <ListBox x:Name="Layers" AllowDrop="True" PreviewMouseLeftButtonDown="ArmLayer" PreviewMouseMove="DragLayer" Drop="DropLayer" ToolTip="Перетащите строку для смены порядка. Передние слои сверху." DockPanel.Dock="Top" ItemsSource="{Binding Preview.Layers}"
+                        Height="144" SelectedItem="{Binding Preview.Selected, Mode=TwoWay, NotifyOnTargetUpdated=True}"
+                        TargetUpdated="RevealSelection" Background="Transparent" BorderThickness="0"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Row" Background="Transparent" CornerRadius="6" Padding="5,3">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Row" Property="Background" Value="#18808080"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Row" Property="Background" Value="#3981A5C9"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Margin="0" IsEnabled="{Binding CanToggle}" IsChecked="{Binding Visible}"
+                                              ToolTip="Показать или скрыть" Click="SelectLayer"/>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,10,0,4">
+                        <Button Content="{Binding Preview.Selected.RemoveTitle}" Command="{Binding RemoveCommand}"
+                                Style="{StaticResource Small}" DockPanel.Dock="Right" Margin="0"/>
+                        <TextBlock Text="{Binding Preview.Selected.Name}" Style="{StaticResource LabelStyle}"
+                                   VerticalAlignment="Center" Margin="0" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,0,6,0">
+                            <WrapPanel>
+                                <Button Content="Вперёд" ToolTip="На передний план" Style="{StaticResource Small}" Command="{Binding StackCommand}" CommandParameter="up"/>
+                                <Button Content="Назад" ToolTip="На задний план" Style="{StaticResource Small}" Command="{Binding StackCommand}" CommandParameter="down"/>
+                                <Button Content="Копия текста" Style="{StaticResource Small}" Command="{Binding CopyLabelCommand}"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="Взять стиль" Style="{StaticResource Small}" Click="CopyStyle"/>
+                                <Button Content="Вставить" Style="{StaticResource Small}" Click="PasteStyle"/>
+                            </WrapPanel>
+                            <TextBlock Text="Имя слоя" Style="{StaticResource Hint}"/>
+                            <TextBox Text="{Binding Preview.Selected.Alias, UpdateSourceTrigger=LostFocus}" MaxLength="40"/>
+                            <TextBlock Text="Группа · пример Зал/Огни" Style="{StaticResource Hint}"/>
+                            <TextBox Text="{Binding Preview.Selected.Group, UpdateSourceTrigger=LostFocus}" MaxLength="60"/>
+                            <WrapPanel Margin="0,6,0,0">
+                                <Button Content="Выделить" Style="{StaticResource Small}" Click="ChooseGroup"/>
+                                <Button Content="Всю ветку" Style="{StaticResource Small}" Click="ChooseTree"/>
+                            </WrapPanel>
+                            <StackPanel Visibility="{Binding Preview.Selected.IsText,Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="Цвета фона" Style="{StaticResource Hint}"/>
+                                <ItemsControl ItemsSource="{Binding Preview.Swatches}">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Margin="0,4,6,4" Width="32" Height="29" Padding="0" Background="{Binding}" ToolTip="{Binding}" Click="PickSwatch">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button"><Border CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"/></ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <CheckBox Content="Автоцвет текста" IsChecked="{Binding Preview.Selected.AutoInk}"/>
+                                <TextBlock Text="{Binding Preview.Selected.Legibility}" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel DataContext="{Binding Preview.Selected}">
+                                <CheckBox Content="Закрепить геометрию" IsChecked="{Binding Locked}" Margin="0,3,0,6"/>
+                                <ComboBox ItemsSource="{Binding ClockFaces}" SelectedIndex="{Binding FaceIndex}" Padding="5"
+                                    IsEnabled="{Binding CanDrag}" Visibility="{Binding IsClock, Converter={StaticResource BoolToVisibility}}" Margin="0,0,0,6"/>
+                                <ComboBox ItemsSource="{Binding InstalledFonts}" SelectedItem="{Binding Font}" Padding="5"
+                                    Visibility="{Binding IsText, Converter={StaticResource BoolToVisibility}}" Margin="0,0,0,6"/>
+                                <Button Content="Пипетка со сцены" Click="StartPicker" Style="{StaticResource Small}"
+                                    Visibility="{Binding HasColor, Converter={StaticResource BoolToVisibility}}"/>
+                                <TextBox Visibility="{Binding CanEditText, Converter={StaticResource BoolToVisibility}}"
+                                         Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" MaxLength="120"/>
+                                <TextBlock Text="Подложка" Style="{StaticResource Hint}"/>
+                                <ComboBox ItemsSource="{Binding Styles}" SelectedIndex="{Binding StyleIndex}" Padding="5"/>
+                                <StackPanel Visibility="{Binding Glass, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding GlassRadius, StringFormat='Размытие стекла   {0}'}" Style="{StaticResource Hint}"/>
+                                    <Slider Minimum="0" Maximum="28" Value="{Binding GlassRadius}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                                </StackPanel>
+                                <StackPanel IsEnabled="{Binding HasSurface}">
+                                    <TextBlock Style="{StaticResource Hint}" Text="{Binding Opacity, StringFormat='Непрозрачность фона {0}%'}"/>
+                                    <Slider Minimum="0" Maximum="100" Value="{Binding Opacity}" IsSnapToTickEnabled="True" TickFrequency="1"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Size, StringFormat='Размер {0}'}" Style="{StaticResource Hint}"/>
+                                <Slider Minimum="{Binding MinSize}" Maximum="{Binding MaxSize}" Value="{Binding Size}" IsEnabled="{Binding CanDrag}"
+                                        TickFrequency="1" IsSnapToTickEnabled="True"/>
+                                <StackPanel Visibility="{Binding HasColor, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Цвет текста · HEX" Style="{StaticResource Hint}"/>
+                                    <DockPanel>
+                                        <Border Background="{Binding Ink}" Width="32" CornerRadius="7" Margin="0,0,8,0"
+                                                BorderThickness="1" BorderBrush="#44888888"/>
+                                        <TextBox Text="{Binding ColorEntry, UpdateSourceTrigger=PropertyChanged}" MaxLength="7"/>
+                                    </DockPanel>
+                                    <UniformGrid Columns="6" Margin="0,6,0,0">
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Снег" Command="{Binding PickInkCommand}" CommandParameter="#FFFFFF">
+                                            <Ellipse Width="19" Height="19" Fill="#FFFFFF" Stroke="#66888888"/>
+                                        </Button>
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Шампань" Command="{Binding PickInkCommand}" CommandParameter="#FFD99B">
+                                            <Ellipse Width="19" Height="19" Fill="#FFD99B" Stroke="#66888888"/>
+                                        </Button>
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Клюква" Command="{Binding PickInkCommand}" CommandParameter="#F993A8">
+                                            <Ellipse Width="19" Height="19" Fill="#F993A8" Stroke="#66888888"/>
+                                        </Button>
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Лёд" Command="{Binding PickInkCommand}" CommandParameter="#BEEBFF">
+                                            <Ellipse Width="19" Height="19" Fill="#BEEBFF" Stroke="#66888888"/>
+                                        </Button>
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Мята" Command="{Binding PickInkCommand}" CommandParameter="#9EE6CE">
+                                            <Ellipse Width="19" Height="19" Fill="#9EE6CE" Stroke="#66888888"/>
+                                        </Button>
+                                        <Button Style="{StaticResource QuietButton}" Padding="2" ToolTip="Ночь" Command="{Binding PickInkCommand}" CommandParameter="#192536">
+                                            <Ellipse Width="19" Height="19" Fill="#192536" Stroke="#66888888"/>
+                                        </Button>
+                                    </UniformGrid>
+                                    <TextBlock Text="{Binding ColorError}" Foreground="{DynamicResource ErrorBrush}"/>
+                                </StackPanel>
+                                <TextBlock Text="Положение по горизонтали и вертикали" Style="{StaticResource Hint}"/>
+                                <Slider Minimum="0" Maximum="{Binding MaxX}" Value="{Binding X}" ToolTip="X"/>
+                                <Slider Minimum="0" Maximum="{Binding MaxY}" Value="{Binding Y}" ToolTip="Y"/>
+                            </StackPanel>
+                            <Button Content="Сбросить расположение" Style="{StaticResource Small}" Command="{Binding ResetLayoutCommand}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

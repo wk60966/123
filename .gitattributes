@@ -1,0 +1,2 @@
+# Preserve embedded SHA-256 values and the original CRLF in command files.
+* -text

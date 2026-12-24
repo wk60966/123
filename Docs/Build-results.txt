@@ -1,0 +1,45 @@
+final-tests.log
+  Determining projects to restore...
+  Restored ./NovogodniyRabochiyStol.csproj (in 119 ms).
+  2 of 3 projects are up-to-date for restore.
+  Atlas -> ./Atlas/bin/Release/net10.0/Polaris.Atlas.dll
+  NovogodniyRabochiyStol -> ./bin/Release/net10.0-windows10.0.19041.0/NovogodniyRabochiyStol.dll
+  NovogodniyRabochiyStol.Tests -> ./Tests/bin/Release/net10.0-windows10.0.19041.0/NovogodniyRabochiyStol.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.61
+
+final-portable.log
+  Determining projects to restore...
+  Restored ./Atlas/Atlas.csproj (in 36 ms).
+  Restored ./Portable/Portable.csproj (in 65 ms).
+  Atlas -> ./Atlas/bin/Release/net10.0/Polaris.Atlas.dll
+  Portable -> ./Portable/bin/Release/net10.0/Portable.dll
+Test run for ./Portable/bin/Release/net10.0/Portable.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: proof/report/Portable.trx
+
+Passed!  - Failed:     0, Passed:    85, Skipped:     0, Total:    85, Duration: 599 ms - Portable.dll (net10.0)
+
+lab-result
+1000 unique arrangements checked
+PASS level 100 | 94 motifs | 209862 primitives
+
+publish-final.log
+  Determining projects to restore...
+  Restored ./NovogodniyRabochiyStol.csproj (in 83 ms).
+  Restored ./Atlas/Atlas.csproj (in 83 ms).
+  Atlas -> ./Atlas/bin/Release/net10.0/Polaris.Atlas.dll
+  NovogodniyRabochiyStol -> ./bin/Release/net10.0-windows10.0.19041.0/win-x64/NovogodniyRabochiyStol.dll
+  NovogodniyRabochiyStol -> proof/outwin/
+  Determining projects to restore...
+  Restored ./Rescue/Rescue.csproj (in 100 ms).
+  2 of 3 projects are up-to-date for restore.
+  Atlas -> ./Atlas/bin/Release/net10.0/Polaris.Atlas.dll
+  NovogodniyRabochiyStol -> ./bin/Release/net10.0-windows10.0.19041.0/win-x64/NovogodniyRabochiyStol.dll
+  Rescue -> ./Rescue/bin/Release/net10.0-windows10.0.19041.0/win-x64/Polaris.Restore.dll
+  Rescue -> proof/restorewin/
+

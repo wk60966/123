@@ -1,0 +1,97 @@
+{
+  "Id": "retro",
+  "Name": "Ретро Новый год",
+  "Description": "Мандарины, цветные огни и уют зимы семидесятых.",
+  "BackgroundColor": "#153031",
+  "AccentColor": "#FFE0A5",
+  "WidgetsOnRight": false,
+  "SaladImageUri": "Assets/Scenes/winter/dish.png",
+  "Wallpaper": "Assets/Scenes/retro/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 75,
+      "Y": 43
+    },
+    "date": {
+      "X": 100,
+      "Y": 222
+    },
+    "greeting": {
+      "X": 79,
+      "Y": 279
+    },
+    "salad": {
+      "X": 226,
+      "Y": 425
+    },
+    "weather": {
+      "X": 114,
+      "Y": 345
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 33,
+      "Y": 40,
+      "Size": 35,
+      "Opacity": 0.58
+    },
+    {
+      "Glyph": "glint",
+      "X": 97,
+      "Y": 64,
+      "Size": 19,
+      "Opacity": 0.83
+    },
+    {
+      "Glyph": "ice",
+      "X": 518,
+      "Y": 38,
+      "Size": 27,
+      "Opacity": 0.56
+    },
+    {
+      "Glyph": "star",
+      "X": 580,
+      "Y": 97,
+      "Size": 18,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 50,
+      "Y": 278,
+      "Size": 22,
+      "Opacity": 0.48
+    },
+    {
+      "Glyph": "glint",
+      "X": 545,
+      "Y": 303,
+      "Size": 21,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "glint",
+      "X": 715,
+      "Y": 156,
+      "Size": 16,
+      "Opacity": 0.78
+    },
+    {
+      "Glyph": "star",
+      "X": 657,
+      "Y": 51,
+      "Size": 20,
+      "Opacity": 0.7
+    },
+    {
+      "Glyph": "ice",
+      "X": 916,
+      "Y": 257,
+      "Size": 19,
+      "Opacity": 0.46
+    }
+  ]
+}

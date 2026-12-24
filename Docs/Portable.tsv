@@ -1,0 +1,86 @@
+﻿Тест	Результат	Длительность
+NovogodniyRabochiyStol.Tests.DirectorTests.InvalidCoordinatesClamped	Passed	00:00:00.0001302
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherCodes_DescribeKnownAndUnknownCodes(code: 12345, expected: "без описания")	Passed	00:00:00.0000011
+NovogodniyRabochiyStol.Tests.DirectorTests.CopyIsIsolated	Passed	00:00:00.0009951
+NovogodniyRabochiyStol.Tests.ModelsTests.FormatTime_24Hours	Passed	00:00:00.0000312
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_TruncatesLongGreetingAndCity	Passed	00:00:00.0000635
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_LimitsLabelCountAndFixesLabelValues	Passed	00:00:00.0358078
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_SetCountIsCappedAndClearEmpties	Passed	00:00:00.0000851
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 1320, end: 360, minute: 360, visible: False)	Passed	00:00:00.0000020
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherCodes_DescribeKnownAndUnknownCodes(code: 95, expected: "гроза")	Passed	00:00:00.0000015
+NovogodniyRabochiyStol.Tests.DirectorTests.OldSceneIsOptIn	Passed	00:00:00.0001970
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FailedDefenseKeepsThePreviousScene	Passed	00:00:00.0004143
+NovogodniyRabochiyStol.Tests.DirectorTests.FiltersForeignToolsAndGuardsLimits	Passed	00:00:00.0007579
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FailedRestore_LeavesLayerAndJournalAvailableForRetry	Passed	00:00:00.0318124
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 60, end: 300, minute: 60, visible: True)	Passed	00:00:00.0000046
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.BadJournal_NeverOverwritten(content: "null")	Passed	00:00:00.0009529
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherCodes_DescribeKnownAndUnknownCodes(code: 0, expected: "ясно")	Passed	00:00:00.0000993
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_ParticleCountMatchesIntensity(intensity: 99, expected: 220)	Passed	00:00:00.0000967
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FailureAfterPartialLayerUpdate_RestoresSceneAndOldJournal	Passed	00:00:00.0260350
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenFileBroken_ReportsErrorAndDefaults(content: "null")	Passed	00:00:00.0005584
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_ClampsSnowIntensity(input: 10, expected: 3)	Passed	00:00:00.0000961
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.StaticFailurePreservesActiveDesktopAndJournal	Passed	00:00:00.0240299
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.MissingOrReplacedOriginal_RestoresFromPersistentCopy(delete: True)	Passed	00:00:00.0436115
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_ParticleCountMatchesIntensity(intensity: 3, expected: 220)	Passed	00:00:00.0000012
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.BadJournal_NeverOverwritten(content: "{broken")	Passed	00:00:00.0010485
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_ClampsSnowIntensity(input: 0, expected: 1)	Passed	00:00:00.0000628
+NovogodniyRabochiyStol.Tests.DirectorTests.SaveAndReload	Passed	00:00:00.0561102
+NovogodniyRabochiyStol.Tests.DirectorTests.CurvesAtMidpoint(curve: 3, x: 140)	Passed	00:00:00.0000039
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.ExceptionAfterChangingWindows_RollsBackToAThenRestoresOriginal	Passed	00:00:00.0327460
+NovogodniyRabochiyStol.Tests.DirectorTests.CurvesAtMidpoint(curve: 4, x: 0)	Passed	00:00:00.0048829
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenBrokenButBackupIsValid_OffersBackupSettings	Passed	00:00:00.0174688
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 1320, end: 360, minute: 0, visible: True)	Passed	00:00:00.0000047
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.RenderFailure_ChangesNeitherLayerNorDesktop	Passed	00:00:00.0010133
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenFileTooLarge_ReportsError	Passed	00:00:00.0044041
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_NormalizesInvalidValuesFromValidJson	Passed	00:00:00.0068066
+NovogodniyRabochiyStol.Tests.DirectorTests.CurvesAtMidpoint(curve: 0, x: 140)	Passed	00:00:00.0000019
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherCodes_DescribeKnownAndUnknownCodes(code: 61, expected: "дождь")	Passed	00:00:00.0001533
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.LegacyV3Backup_IsNeverDeletedWhileInUse	Passed	00:00:00.0116139
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.LostLayerAfterWrite_RollsBackBothParts	Passed	00:00:00.0088682
+NovogodniyRabochiyStol.Tests.ModelsTests.FormatTime_12Hours	Passed	00:00:00.0000988
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.SavedSettingsAndInputImage_AreNotLostWhenLayerOmitsBackground	Passed	00:00:00.0116352
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_ParticleCountMatchesIntensity(intensity: 1, expected: 60)	Passed	00:00:00.0000431
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 1320, end: 360, minute: 1320, visible: True)	Passed	00:00:00.0000024
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.StaticModeUsesSameOriginalAndNeverNeedsExplorer	Passed	00:00:00.0191362
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 60, end: 300, minute: 59, visible: False)	Passed	00:00:00.0002315
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.DefenseRequiresResolutionOfOldJournal	Passed	00:00:00.1123692
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.DefenseIsASeparateLayerAndNeverWritesToWindows	Passed	00:00:00.0004604
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.BadJournal_NeverOverwritten(content: "{\"Version\":99}")	Passed	00:00:00.0011614
+NovogodniyRabochiyStol.Tests.ModelsTests.FormatDate_UnknownFormatFallsBackToLong	Passed	00:00:00.0019492
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.ExtensionlessWindowsCache_RestoredCopyHasUsableExtension	Passed	00:00:00.0197210
+NovogodniyRabochiyStol.Tests.ModelsTests.FormatDate_AllFormatsInRussian	Passed	00:00:00.0000447
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Save_LeavesNoTemporaryFile	Passed	00:00:00.0726009
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenFileBroken_ReportsErrorAndDefaults(content: "")	Passed	00:00:00.0004168
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_ParticleCountMatchesIntensity(intensity: 2, expected: 120)	Passed	00:00:00.0000016
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FilesNotOwnedByOperation_AreKept	Passed	00:00:00.0327041
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_ClampsSnowIntensity(input: -5, expected: 1)	Passed	00:00:00.0000087
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_ClampsSnowIntensity(input: 2, expected: 2)	Passed	00:00:00.0000051
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.MissingOrReplacedOriginal_RestoresFromPersistentCopy(delete: False)	Passed	00:00:00.0412072
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 60, end: 300, minute: 299, visible: True)	Passed	00:00:00.0000020
+NovogodniyRabochiyStol.Tests.DirectorTests.CurvesAtMidpoint(curve: 1, x: 140)	Passed	00:00:00.0001231
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 1320, end: 360, minute: 359, visible: True)	Passed	00:00:00.0000023
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.SilentWindowsRejection_DetectedByReadback	Passed	00:00:00.0078484
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_RemovesUnknownAndDuplicatePlacements	Passed	00:00:00.0005080
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FailedCompensation_BlocksNextApplyButAllowsRecovery	Passed	00:00:00.0223242
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.SaveThenLoad_RoundTripsValues	Passed	00:00:00.0061360
+NovogodniyRabochiyStol.Tests.UserSettingsTests.Normalize_HandlesNullCollectionsAndStrings	Passed	00:00:00.0004250
+NovogodniyRabochiyStol.Tests.ModelsTests.SnowEngine_UpdateKeepsFlakesNearScreenAndIgnoresZeroSize	Passed	00:00:00.0062505
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenFileMissing_ReturnsDefaultsWithoutError	Passed	00:00:00.0002280
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 60, end: 300, minute: 300, visible: False)	Passed	00:00:00.0000090
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.ReapplyThenRestoreAfterRestart_PreservesInitialWallpaper	Passed	00:00:00.0417938
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.BadJournal_NeverOverwritten(content: "{}")	Passed	00:00:00.0012305
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Load_WhenFileBroken_ReportsErrorAndDefaults(content: "{ это не json")	Passed	00:00:00.0033042
+NovogodniyRabochiyStol.Tests.DirectorTests.CurvesAtMidpoint(curve: 2, x: 245)	Passed	00:00:00.0000027
+NovogodniyRabochiyStol.Tests.ModelsTests.WidgetLayout_DefaultsMirrorBySide	Passed	00:00:00.0003105
+NovogodniyRabochiyStol.Tests.DirectorTests.LocalTimeIsHalfOpen(begin: 0, end: 0, minute: 510, visible: True)	Passed	00:00:00.0022276
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.LayerRejectsFirstStart_DoesNotWriteToWindows	Passed	00:00:00.0093317
+NovogodniyRabochiyStol.Tests.ModelsTests.TemplateCatalog_HasBothRequiredTemplates	Passed	00:00:00.0000594
+NovogodniyRabochiyStol.Tests.DirectorTests.DuplicateTimesKeepLast	Passed	00:00:00.0055735
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.BackupUnavailableAndOriginalGone_RefusesToReplaceActiveWallpaper	Passed	00:00:00.0122145
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherResult_FailHasNoTextAndIsNotSuccess	Passed	00:00:00.0001072
+NovogodniyRabochiyStol.Tests.SettingsServiceTests.Save_WhenCurrentFileBroken_KeepsGoodBackupAndStoresBrokenFileSeparately	Passed	00:00:00.0316447
+NovogodniyRabochiyStol.Tests.ModelsTests.WeatherCodes_DescribeKnownAndUnknownCodes(code: 85, expected: "снегопад")	Passed	00:00:00.0000007
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.NestedOperation_CannotOverwriteCurrentTransaction	Passed	00:00:00.0109326
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.Cleanup_PreservesFilesReferencedBySettingsBackupAndPendingSession	Passed	00:00:00.0204413
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.FailedLayerStop_CompensatesRestore	Passed	00:00:00.0322650
+NovogodniyRabochiyStol.Tests.DesktopTransactionTests.SolidColor_RoundTripsWithoutInventingAnImage	Passed	00:00:00.0159714

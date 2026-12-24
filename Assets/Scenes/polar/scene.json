@@ -1,0 +1,97 @@
+{
+  "Id": "polar",
+  "Name": "Полярная ночь",
+  "Description": "Северное сияние над фьордом и фонари на террасе.",
+  "BackgroundColor": "#072132",
+  "AccentColor": "#93FDE1",
+  "WidgetsOnRight": true,
+  "SaladImageUri": "Assets/Scenes/classic/dish.png",
+  "Wallpaper": "Assets/Scenes/polar/background.png",
+  "Anchors": {
+    "clock": {
+      "X": 714,
+      "Y": 51
+    },
+    "date": {
+      "X": 739,
+      "Y": 230
+    },
+    "greeting": {
+      "X": 718,
+      "Y": 287
+    },
+    "salad": {
+      "X": 804,
+      "Y": 418
+    },
+    "weather": {
+      "X": 753,
+      "Y": 353
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "ice",
+      "X": 684,
+      "Y": 79,
+      "Size": 31,
+      "Opacity": 0.94
+    },
+    {
+      "Glyph": "star",
+      "X": 729,
+      "Y": 50,
+      "Size": 16,
+      "Opacity": 0.55
+    },
+    {
+      "Glyph": "glint",
+      "X": 1145,
+      "Y": 61,
+      "Size": 24,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "ice",
+      "X": 1195,
+      "Y": 112,
+      "Size": 17,
+      "Opacity": 0.75
+    },
+    {
+      "Glyph": "star",
+      "X": 694,
+      "Y": 335,
+      "Size": 20,
+      "Opacity": 0.6
+    },
+    {
+      "Glyph": "glint",
+      "X": 1161,
+      "Y": 315,
+      "Size": 22,
+      "Opacity": 0.95
+    },
+    {
+      "Glyph": "ice",
+      "X": 155,
+      "Y": 212,
+      "Size": 18,
+      "Opacity": 0.86
+    },
+    {
+      "Glyph": "star",
+      "X": 397,
+      "Y": 94,
+      "Size": 20,
+      "Opacity": 0.68
+    },
+    {
+      "Glyph": "glint",
+      "X": 538,
+      "Y": 406,
+      "Size": 18,
+      "Opacity": 0.76
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "Id": "classic",
+  "Name": "Новогодняя классика",
+  "Description": "Огни у окна, золото на хвое и клюквенный бархат.",
+  "BackgroundColor": "#490E12",
+  "AccentColor": "#FFD99B",
+  "WidgetsOnRight": true,
+  "SaladImageUri": "Assets/Scenes/classic/dish.png",
+  "Wallpaper": "Assets/Scenes/classic/background.jpg",
+  "Anchors": {
+    "clock": {
+      "X": 730,
+      "Y": 52
+    },
+    "date": {
+      "X": 755,
+      "Y": 216
+    },
+    "greeting": {
+      "X": 734,
+      "Y": 278
+    },
+    "salad": {
+      "X": 768,
+      "Y": 394
+    },
+    "weather": {
+      "X": 769,
+      "Y": 342
+    }
+  },
+  "Decorations": [
+    {
+      "Glyph": "glint",
+      "X": 692,
+      "Y": 68,
+      "Size": 31,
+      "Opacity": 0.94
+    },
+    {
+      "Glyph": "star",
+      "X": 737,
+      "Y": 39,
+      "Size": 16,
+      "Opacity": 0.55
+    },
+    {
+      "Glyph": "glint",
+      "X": 1153,
+      "Y": 50,
+      "Size": 24,
+      "Opacity": 0.87
+    },
+    {
+      "Glyph": "star",
+      "X": 1203,
+      "Y": 101,
+      "Size": 17,
+      "Opacity": 0.75
+    },
+    {
+      "Glyph": "star",
+      "X": 702,
+      "Y": 324,
+      "Size": 20,
+      "Opacity": 0.6
+    },
+    {
+      "Glyph": "glint",
+      "X": 1169,
+      "Y": 304,
+      "Size": 22,
+      "Opacity": 0.95
+    },
+    {
+      "Glyph": "glint",
+      "X": 163,
+      "Y": 201,
+      "Size": 18,
+      "Opacity": 0.86
+    },
+    {
+      "Glyph": "star",
+      "X": 405,
+      "Y": 83,
+      "Size": 20,
+      "Opacity": 0.68
+    },
+    {
+      "Glyph": "glint",
+      "X": 546,
+      "Y": 395,
+      "Size": 18,
+      "Opacity": 0.76
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<Window x:Class="NovogodniyRabochiyStol.Views.DesktopLayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:NovogodniyRabochiyStol.Views"
+        Title="Декоративный слой рабочего стола"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="False"
+        Focusable="False"
+        IsHitTestVisible="False"
+        WindowStartupLocation="Manual"
+        Left="0"
+        Top="0"
+        Width="800"
+        Height="600"
+        UseLayoutRounding="True">
+    <views:SceneView />
+</Window>
